@@ -1,0 +1,38 @@
+[
+  {
+    "id": "q1",
+    "type": "exact_keyword",
+    "question": "How do I fix ERR-4092?",
+    "expected_doc_id": "doc_01"
+  },
+  {
+    "id": "q2",
+    "type": "exact_keyword",
+    "question": "What should we do for CVE-2025-1842?",
+    "expected_doc_id": "doc_09"
+  },
+  {
+    "id": "q3",
+    "type": "exact_keyword",
+    "question": "Which flag enables Project Cobalt and what worker tier does it need?",
+    "expected_doc_id": "doc_11"
+  },
+  {
+    "id": "q4",
+    "type": "mixed",
+    "question": "Why does the Kestrel-9 client fail to refresh tokens?",
+    "expected_doc_id": "doc_07"
+  },
+  {
+    "id": "q5",
+    "type": "semantic",
+    "question": "Users see 502 bad gateway errors whenever we deploy a new version. How do we stop that?",
+    "expected_doc_id": "doc_10"
+  },
+  {
+    "id": "q6",
+    "type": "semantic",
+    "question": "Our database is running out of available connections from the app pods. What's the fix?",
+    "expected_doc_id": "doc_05"
+  }
+]

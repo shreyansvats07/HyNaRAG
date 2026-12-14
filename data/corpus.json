@@ -1,0 +1,74 @@
+[
+  {
+    "id": "doc_01",
+    "title": "Payment Gateway Timeout - ERR-4092",
+    "category": "payments",
+    "content": "Error code ERR-4092 occurs when the upstream Stripe settlement webhook does not respond within 4500ms. To resolve ERR-4092, increase SETTLEMENT_WEBHOOK_TIMEOUT_MS to 8000 in the billing-service config and enable idempotency key retries."
+  },
+  {
+    "id": "doc_02",
+    "title": "Payment Card Declined - ERR-4018",
+    "category": "payments",
+    "content": "Error code ERR-4018 indicates an issuer-side insufficient funds or velocity limit block on the customer's card. Do not retry automatically; prompt the user to update their payment method in the billing portal."
+  },
+  {
+    "id": "doc_03",
+    "title": "Payment Currency Mismatch - ERR-4105",
+    "category": "payments",
+    "content": "Error code ERR-4105 happens when an invoice currency (e.g., EUR) does not match the merchant payout account currency (USD). Enable multi-currency conversion in the settlement pipeline before re-queuing."
+  },
+  {
+    "id": "doc_04",
+    "title": "PostgreSQL Replication Lag Tuning",
+    "category": "database",
+    "content": "When read-replica lag exceeds 2 seconds under heavy write bursts, set --max-wal-senders=12 and wal_keep_size=2048MB on the primary Postgres node. Monitor pg_stat_replication for replay_lag."
+  },
+  {
+    "id": "doc_05",
+    "title": "PostgreSQL Connection Pool Exhaustion",
+    "category": "database",
+    "content": "If services report 'remaining connection slots are reserved', reduce per-pod SQLAlchemy pool_size to 5 and route traffic through PgBouncer in transaction pooling mode."
+  },
+  {
+    "id": "doc_06",
+    "title": "pgvector Index Recall Tuning",
+    "category": "database",
+    "content": "For pgvector HNSW indexes, increasing hnsw.ef_search from 40 to 120 improves vector recall on high-dimensional embeddings at the cost of ~3ms extra query latency."
+  },
+  {
+    "id": "doc_07",
+    "title": "OAuth2 Token Refresh Failure - Kestrel-9",
+    "category": "auth",
+    "content": "The legacy Kestrel-9 mobile client drops refresh tokens when clock skew exceeds 30 seconds. Set JWT_LEEWAY_SECONDS=45 on the auth-gateway service specifically for Kestrel-9 user agents."
+  },
+  {
+    "id": "doc_08",
+    "title": "SSO SAML Certificate Rotation",
+    "category": "auth",
+    "content": "Enterprise SSO logins fail if the IdP X.509 signing certificate expires. Upload the new metadata XML in Admin > Security > SAML 48 hours before rotation and keep both certs active during cutover."
+  },
+  {
+    "id": "doc_09",
+    "title": "Security Advisory CVE-2025-1842",
+    "category": "security",
+    "content": "CVE-2025-1842 affects internal artifact-proxy versions below 2.4.1 via path traversal in archive extraction. Upgrade artifact-proxy to 2.4.2+ immediately and set STRICT_SYMLINK_CHECK=true."
+  },
+  {
+    "id": "doc_10",
+    "title": "Zero-Downtime Kubernetes Rollouts",
+    "category": "deployment",
+    "content": "To prevent 502 errors during rolling deploys, configure a preStop hook with 'sleep 10' and set readinessProbe initialDelaySeconds to 15 so load balancers drain connections cleanly."
+  },
+  {
+    "id": "doc_11",
+    "title": "Project Cobalt Feature Flag Rollout",
+    "category": "deployment",
+    "content": "Project Cobalt introduces async PDF invoice rendering. Enable flag FF_COBALT_ASYNC_PDF=true only for tenants on tier-2 workers; tier-1 workers lack the 2GB memory limit required."
+  },
+  {
+    "id": "doc_12",
+    "title": "Project Crimson Feature Flag Rollout",
+    "category": "deployment",
+    "content": "Project Crimson replaces the legacy CSV exporter with streaming Parquet exports. Enable flag FF_CRIMSON_PARQUET=true in staging first and verify S3 multipart upload permissions."
+  }
+]

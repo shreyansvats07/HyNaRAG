@@ -1,0 +1,11 @@
+# Environment variables
+.env
+.env.*
+
+# Virtual environments
+venv/
+.venv/
+
+# Notes file
+.notes.txt
+notes.txt
