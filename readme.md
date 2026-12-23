@@ -1,6 +1,6 @@
-# HyNaRAG — Hybrid vs Naive RAG
+# HyNaRAG : Hybrid vs Naive RAG
 
-A lightweight Python project demonstrating the retrieval and answer-quality differences between **Naive RAG** (dense vector search only) and **Hybrid RAG** (dense vector search + BM25 keyword search fused with Reciprocal Rank Fusion).
+A lightweight Python project demonstrating the retrieval and answer quality differences between **Naive RAG** (dense vector search only) and **Hybrid RAG** (dense vector search + BM25 keyword search fused with Reciprocal Rank Fusion).
 
 Built with **LangChain** and **OpenAI** models (`text-embedding-3-small` + `gpt-4o-mini`) over a shared engineering knowledge base.
 
