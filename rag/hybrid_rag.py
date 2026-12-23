@@ -1,8 +1,3 @@
-# Dense Retriever (InMemoryVectorStore + OpenAIEmbeddings): Converts text into vectors and finds semantically similar chunks.
-# Sparse Retriever (BM25Retriever): Scores chunks by exact keyword/term frequency (great for ERR-4092, CVE-2025-1842, Kestrel-9, flags).
-# Fusion (EnsembleRetriever): Combines the ranked lists from both retrievers using Reciprocal Rank Fusion (RRF) (weights=[0.5, 0.5]).
-# Generation (ChatOpenAI): Passes the top fused chunks into a grounded prompt so the LLM answers strictly from retrieved context.
-
 import time
 from langchain_core.documents import Document
 from langchain_core.output_parsers import StrOutputParser
@@ -11,6 +6,7 @@ from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_community.retrievers import BM25Retriever
 from langchain.retrievers import EnsembleRetriever
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+from typing import Optional
 
 
 PROMPT = ChatPromptTemplate.from_template(
@@ -32,13 +28,15 @@ class HybridRAG:
         top_k: int = 3,
         dense_weight: float = 0.5,
         sparse_weight: float = 0.5,
+        vector_store: Optional[InMemoryVectorStore] = None,
     ):
         self.top_k = top_k
         # 1. Dense semantic retriever (OpenAI embeddings)
-        embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
-        vector_store = InMemoryVectorStore.from_documents(documents, embeddings)
+        if vector_store is None:
+            embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
+            vector_store = InMemoryVectorStore.from_documents(documents, embeddings)
         dense_retriever = vector_store.as_retriever(search_kwargs={"k": top_k})
-
+        
         # 2. Sparse keyword retriever (BM25)
         bm25_retriever = BM25Retriever.from_documents(documents, k=top_k)
 
